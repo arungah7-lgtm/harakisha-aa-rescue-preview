@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harakisha — AA Road Rescue | Add-ons review</title>
+<style>
+:root{color-scheme:dark;--bg:#202426;--surface:#292e31;--text:#faf9f6;--muted:#b9c0c2;--border:#454c50;--accent:#ff5a5f;--tint:#3a2c2e;--inner:#24292b;--badge:#563437;--badge-text:#ffc1c3;--plan-text:#9ee2b5;--shadow:0 20px 65px #0004}
+:root[data-theme=light]{color-scheme:light;--bg:#faf9f6;--surface:#fff;--text:#202426;--muted:#606b70;--border:#d6dbdb;--tint:#fff3f3;--inner:#f6f6f4;--badge:#ffe5e6;--badge-text:#892c30;--plan-text:#276d43;--shadow:0 20px 65px #20242622}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 'Atkinson Hyperlegible Next',system-ui,sans-serif}
+button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button:disabled{opacity:.6;cursor:not-allowed}
+header{height:74px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100% - 1040px)/2));gap:20px}
+.brand{font-weight:800;font-size:30px;letter-spacing:-1.7px}.brand b{color:var(--accent);font-size:34px;font-style:italic;margin-right:3px}
+.theme{border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);padding:9px 14px;font-size:14px}
+main{max-width:1040px;margin:0 auto;padding:32px 24px 56px}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:18px 20px;background:var(--inner);border:1px solid var(--border);border-radius:14px;margin-bottom:32px}
+.field label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:7px}.field select{width:100%;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:11px 12px}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.14;margin:0 0 10px;letter-spacing:-.8px}p{margin:0;color:var(--muted)}.intro{margin-bottom:25px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(248px,1fr);align-items:start;gap:24px}
+.cards{display:grid;gap:14px}.rider{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:18px 20px;transition:background .15s,border-color .15s}
+.rider.selected{background:var(--tint);border-color:var(--accent)}.rider-top{display:flex;gap:14px;align-items:flex-start;justify-content:space-between}.name{font-size:19px;font-weight:700;line-height:1.35;display:flex;align-items:center;gap:9px;flex-wrap:wrap}.badge{background:var(--badge);color:var(--badge-text);font-size:11px;font-weight:700;letter-spacing:.4px;padding:4px 7px;border-radius:4px}.price{font-size:16px;font-weight:700;margin-top:12px}.rider p{font-size:14px;margin-top:9px}.rider .fine{font-size:13px}.rider .payment-plan{color:var(--plan-text);font-size:14px;font-weight:650;margin-top:12px}
+.switch{width:46px;height:27px;border:1px solid var(--border);border-radius:30px;background:var(--inner);position:relative;flex:none;padding:0;transition:background .15s}.switch:before{content:"";position:absolute;width:19px;height:19px;top:3px;left:3px;background:var(--muted);border-radius:50%;transition:transform .15s}.switch[aria-checked=true]{background:var(--accent);border-color:var(--accent)}.switch[aria-checked=true]:before{transform:translateX(19px);background:white}
+.ack{border-top:1px solid var(--border);padding-top:12px;margin-top:14px!important;font-size:13px!important}
+.summary{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;position:sticky;top:18px}.summary h2{font-size:20px;margin:0 0 18px}.line{display:flex;justify-content:space-between;gap:12px;font-size:14px;line-height:1.4;margin-top:13px;align-items:flex-start}.line span{color:var(--muted)}.line strong{font-weight:600;text-align:right;white-space:nowrap}.total{border-top:1px solid var(--border);margin-top:18px;padding-top:18px;font-size:16px;font-weight:700;display:flex;justify-content:space-between;gap:10px;align-items:center}.total strong{font-size:22px}.primary{background:var(--accent);border:0;color:#202426;font-weight:750;border-radius:9px;padding:13px 16px;width:100%;margin-top:22px}.secondary{border:1px solid var(--border);background:var(--surface);color:var(--text);font-weight:650;padding:13px 16px;border-radius:9px}.summary p{font-size:12px;margin-top:14px}.empty{border:1px solid var(--border);background:var(--surface);border-radius:12px;padding:22px;color:var(--muted)}
+dialog{border:1px solid var(--border);border-radius:18px;max-width:480px;width:calc(100% - 32px);background:var(--surface);color:var(--text);padding:25px;box-shadow:var(--shadow)}dialog::backdrop{background:#0009}dialog h2{margin:0 0 12px;font-size:23px;line-height:1.2}dialog p{font-size:16px;line-height:1.55}dialog .fine{font-size:13px;margin-top:10px}.actions{display:grid;gap:10px;margin-top:14px}.actions .primary{margin-top:0}.review{margin-top:4px}.review .rider{margin-bottom:14px}.review .primary{max-width:260px}.review h2{font-size:22px}.status{font-size:13px;color:var(--muted);margin-top:12px}[hidden]{display:none!important}
+@media(max-width:700px){header{height:64px;padding:0 18px}.brand{font-size:25px}main{padding:22px 16px 36px}.scope{padding:14px;gap:10px;margin-bottom:26px}.field select{padding:10px 7px;font-size:14px}.layout{grid-template-columns:1fr;gap:16px}.summary{position:static}.rider{padding:16px}.name{font-size:18px}.badge{font-size:10px}.price{font-size:15px}.summary .primary{min-height:48px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><b>h</b>arakisha<span style="color:var(--accent)">.</span></div><button class="theme" id="theme" type="button" aria-label="Change colour theme">Light mode</button></header>
+<main>
+<div class="scope" aria-label="Prototype scenario controls">
+ <div class="field"><label for="vehicle">Vehicle class</label><select id="vehicle"><option value="private">Motor Private</option><option value="taxi">Digital Taxi</option><option value="other">Other motor class</option></select></div>
+ <div class="field"><label for="cover">Cover type</label><select id="cover"><option value="comp">Comprehensive</option><option value="tpo">Third Party Only (TPO)</option></select></div>
+</div>
+<div id="selection-view">
+<div class="intro"><h1>Would you like to add extra cover?</h1><p>Choose the additional protection that works for you.</p></div>
+<div class="layout">
+<section class="cards" aria-label="Available add-ons">
+ <article class="rider selected" id="excess-card"><div class="rider-top"><div class="name">Excess Protector <span class="badge">RECOMMENDED</span></div><button class="switch" role="switch" aria-label="Excess Protector" aria-checked="true" id="excess-switch"></button></div><div class="price">KES 3,000</div><p>Reduces your out-of-pocket costs by waiving the own-damage excess on eligible accident claims, subject to policy terms.</p><p class="payment-plan">Spread the cost with your insurance payment plan.</p></article>
+ <article class="rider selected" id="aa-card"><div class="rider-top"><div class="name">AA Road Rescue <span class="badge">RECOMMENDED</span></div><button class="switch" role="switch" aria-label="AA Road Rescue" aria-checked="true" id="aa-switch"></button></div><div class="price" id="aa-price"></div><p>Get emergency roadside assistance and eligible towing through AA Kenya, subject to package terms.</p><p class="fine">Separate from any accident towing benefit under your motor insurance.</p><p class="payment-plan">Spread the cost with your insurance payment plan.</p><p id="acknowledged" class="ack" hidden>AA Road Rescue declined. Your acknowledgement is recorded for this review.</p></article>
+ <div id="empty" class="empty" hidden>AA Road Rescue is not available for this vehicle class in the current prototype.</div>
+</section>
+<aside class="summary"><h2>Selected add-ons</h2><div id="summary-lines" aria-live="polite"></div><div class="total"><span>Add-ons total</span><strong id="total"></strong></div><button class="primary" id="review" type="button">Review cover</button><p>Motor insurance premium is separate. Excess Protector is shown at the reference mockup price.</p></aside>
+</div>
+</div>
+<section id="review-view" class="review" hidden>
+ <div class="intro"><h1>Review your cover details</h1><p id="scenario-summary"></p></div>
+ <div class="layout"><div class="cards" id="review-items"></div><aside class="summary"><h2>Add-ons summary</h2><div id="review-lines"></div><div class="total"><span>Add-ons total</span><strong id="review-total"></strong></div><button class="primary" id="back" type="button">Edit add-ons</button><p>Interactive review only — no purchase or payment is initiated.</p></aside></div>
+</section>
+</main>
+<dialog id="decline"><h2>Remove AA Road Rescue?</h2><p>By declining AA Road Rescue, I understand that in the event of a road incident I will need to arrange and pay for roadside assistance including towing of my vehicle.</p><p class="fine">Any separate accident towing benefit under your motor insurance remains subject to your policy terms.</p><div class="actions"><button class="primary" id="keep">Keep AA Road Rescue</button><button class="secondary" id="confirm-decline">Decline and acknowledge</button></div></dialog>
+<script>
+const AA_PRICE=7500,EXCESS_PRICE=3000;
+const eligible=(vehicle,cover)=>['private','taxi'].includes(vehicle)&&['comp','tpo'].includes(cover);
+const excessEligible=(vehicle,cover)=>['private','taxi'].includes(vehicle)&&cover==='comp';
+const daily=(AA_PRICE/365).toFixed(2);
+const createState=(vehicle='private',cover='comp')=>({vehicle,cover,aa:eligible(vehicle,cover),excess:excessEligible(vehicle,cover),declined:false});
+const selections=s=>[
+ ...(excessEligible(s.vehicle,s.cover)&&s.excess?[{name:'Excess Protector',price:EXCESS_PRICE}]:[]),
+ ...(eligible(s.vehicle,s.cover)&&s.aa?[{name:'AA Road Rescue',price:AA_PRICE}]:[])
+];
+const subtotal=s=>selections(s).reduce((sum,x)=>sum+x.price,0);
+const declineAA=s=>({...s,aa:false,declined:true});
+const restoreAA=s=>({...s,aa:eligible(s.vehicle,s.cover),declined:false});
+let state=createState();
+const $=id=>document.getElementById(id), money=n=>'KES '+n.toLocaleString('en-KE');
+const dialog=$('decline');
+$('aa-price').textContent='KES 7,500/year · Equivalent to KES '+daily+'/day';
+function lines(target){
+ target.replaceChildren();
+ const list=selections(state);
+ if(!list.length){const p=document.createElement('p');p.textContent='No additional cover selected.';target.append(p);return}
+ list.forEach(x=>{const row=document.createElement('div');row.className='line';const a=document.createElement('span'),b=document.createElement('strong');a.textContent=x.name;b.textContent=money(x.price);row.append(a,b);target.append(row)});
+}
+function render(){
+ const ea=eligible(state.vehicle,state.cover),ee=excessEligible(state.vehicle,state.cover);
+ $('aa-card').hidden=!ea;$('excess-card').hidden=!ee;$('empty').hidden=ea||ee;
+ $('aa-card').classList.toggle('selected',ea&&state.aa);
+ $('excess-card').classList.toggle('selected',ee&&state.excess);
+ $('aa-switch').setAttribute('aria-checked',String(ea&&state.aa));
+ $('excess-switch').setAttribute('aria-checked',String(ee&&state.excess));
+ $('acknowledged').hidden=!state.declined;
+ lines($('summary-lines'));$('total').textContent=money(subtotal(state));
+}
+function resetScenario(){state=createState($('vehicle').value,$('cover').value);$('review-view').hidden=true;$('selection-view').hidden=false;render()}
+$('vehicle').addEventListener('change',resetScenario);$('cover').addEventListener('change',resetScenario);
+$('excess-switch').addEventListener('click',()=>{if(excessEligible(state.vehicle,state.cover)){state.excess=!state.excess;render()}});
+$('aa-switch').addEventListener('click',()=>{if(!eligible(state.vehicle,state.cover))return;if(state.aa)dialog.showModal();else{state=restoreAA(state);render()}});
+$('keep').addEventListener('click',()=>dialog.close());
+$('confirm-decline').addEventListener('click',()=>{state=declineAA(state);dialog.close();render()});
+$('review').addEventListener('click',()=>{
+ $('selection-view').hidden=true;$('review-view').hidden=false;
+ $('scenario-summary').textContent=$('vehicle').selectedOptions[0].text+' · '+$('cover').selectedOptions[0].text;
+ const container=$('review-items');container.replaceChildren();
+ const entries=selections(state);
+ entries.forEach(x=>{const card=document.createElement('article');card.className='rider';const name=document.createElement('div');name.className='name';name.textContent=x.name;const price=document.createElement('div');price.className='price';price.textContent=money(x.price)+(x.name==='AA Road Rescue'?'/year':'');card.append(name,price);container.append(card)});
+ if(state.declined){const a=document.createElement('p');a.className='status';a.textContent='AA Road Rescue declined — acknowledgement recorded.';container.append(a)}
+ if(!entries.length&&!state.declined){const a=document.createElement('p');a.textContent='No additional cover selected.';container.append(a)}
+ lines($('review-lines'));$('review-total').textContent=money(subtotal(state));window.scrollTo(0,0);
+});
+$('back').addEventListener('click',()=>{$('review-view').hidden=true;$('selection-view').hidden=false;render();window.scrollTo(0,0)});
+$('theme').addEventListener('click',()=>{const light=document.documentElement.dataset.theme==='dark';document.documentElement.dataset.theme=light?'light':'dark';$('theme').textContent=light?'Dark mode':'Light mode'});
+render();
+</script>
+</body>
+</html>
